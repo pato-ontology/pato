@@ -2,8 +2,11 @@ id: pato
 title: "Phenotype And Trait Ontology"
 github_org: pato-ontology
 git_main_branch: master
+workflows:
+  - qc
+  - diff
+  - docs
 repo: pato
-report_fail_on: none
 edit_format: obo
 use_mappings: True
 export_formats:
@@ -25,15 +28,14 @@ import_group:
     - <http://purl.obolibrary.org/obo/CARO_*>
     - <http://purl.obolibrary.org/obo/PR_*>
   slme_individuals: exclude
-  mirror_max_time_download: 400
   products:
     - id: ro
-      use_base: True
+      use_variant: base
     - id: chebi
       make_base: TRUE
       mirror_from: http://purl.obolibrary.org/obo/upheno/chebi_slim.owl
     - id: go
-      use_base: True
+      use_variant: base
       base_iris:
         - http://purl.obolibrary.org/obo/GO_
         - http://purl.obolibrary.org/obo/GOREL_
@@ -41,9 +43,9 @@ import_group:
     - id: pco
       make_base: TRUE
     - id: uberon
-      use_base: TRUE
+      use_variant: base
     - id: cl
-      use_base: TRUE
+      use_variant: base
     - id: ncbitaxon
       mirror_from: http://purl.obolibrary.org/obo/ncbitaxon/subsets/taxslim.owl
 documentation:
@@ -52,31 +54,33 @@ components:
   products:
     - filename: pato_ext.owl
 robot_java_args: '-Xmx12G'
+public_release: github
 namespaces:
   - http://purl.obolibrary.org/obo/PATO_
   - http://purl.obolibrary.org/obo/pato#
 
-robot_report:
-  use_base_iris: True
-  release_reports: False
-  fail_on : ERROR
-  use_labels : False
-  custom_profile : True
-  report_on :
-    - edit
-  sparql_test_on:
-    - edit
-    - pato-base.owl
-  custom_sparql_checks :
-    - equivalent-classes
-    - owldef-self-reference
-    - properties-as-annotation-and-object
-    - missing-label
-    - illegal-annotation-property
-    - orcid-contributor
-    - iri-range
-  custom_sparql_exports : 
-    - basic-report
+robot:
+  report:
+    use_base_iris: True
+    release_reports: False
+    fail_on : ERROR
+    use_labels : False
+    custom_profile : True
+    report_on :
+      - edit
+    sparql_test_on:
+      - edit
+      - pato-base.owl
+    custom_sparql_checks :
+      - equivalent-classes
+      - owldef-self-reference
+      - properties-as-annotation-and-object
+      - missing-label
+      - illegal-annotation-property
+      - orcid-contributor
+      - iri-range
+    custom_sparql_exports : 
+      - basic-report
 sssom_mappingset_group:
   products:
     - id: pato-to-qudt-quantitykind
