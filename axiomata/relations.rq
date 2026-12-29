@@ -1,0 +1,14 @@
+# Thompson Axiomata LLC — Brent Alexander Thompson
+# The relations used most often to connect classes.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?uses (SAMPLE(STR(?l)) AS ?label) ?relation WHERE {
+  { SELECT ?relation (COUNT(*) AS ?uses) WHERE {
+      { ?axiom owl:onProperty ?relation } UNION { ?axiom sh:path ?relation }
+      UNION { ?relation rdfs:domain ?from ; rdfs:range ?to }
+      UNION { ?relation <https://schema.org/domainIncludes> ?from ; <https://schema.org/rangeIncludes> ?to }
+      FILTER(isIRI(?relation))
+    } GROUP BY ?relation ORDER BY DESC(?uses) LIMIT 12 }
+  OPTIONAL { ?relation rdfs:label ?l FILTER(LANG(?l) = "" || LANGMATCHES(LANG(?l), "en")) }
+} GROUP BY ?relation ?uses ORDER BY DESC(?uses) ?relation
