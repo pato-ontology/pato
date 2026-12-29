@@ -1,0 +1,9 @@
+# Thompson Axiomata LLC — Brent Alexander Thompson
+# The classes with the most direct subclasses: a quick way to see how an ontology is organized.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?children (SAMPLE(STR(?l)) AS ?label) ?class WHERE {
+  { SELECT ?class (COUNT(DISTINCT ?child) AS ?children) WHERE {
+      ?child rdfs:subClassOf ?class FILTER(isIRI(?class) && isIRI(?child))
+    } GROUP BY ?class ORDER BY DESC(?children) LIMIT 12 }
+  OPTIONAL { ?class rdfs:label ?l FILTER(LANG(?l) = "" || LANGMATCHES(LANG(?l), "en")) }
+} GROUP BY ?class ?children ORDER BY DESC(?children) ?class

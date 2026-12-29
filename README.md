@@ -1,8 +1,12 @@
-## Phenotype And Trait Ontology · Independent study guide
+## <img src="axiomata/mark.svg" width="26" alt="Thompson Axiomata logo"> Phenotype And Trait Ontology · Independent study guide
 
 [Explore Phenotype And Trait Ontology in WebVOWL](https://webvowl.thompsonaxiomata.com/#pato-official) · [Explore the Atlas record](https://thompsonaxiomata.com/atlas/record/pato/) · [Publisher resource](https://obofoundry.org/ontology/pato.html)
 
 2026-10-01 · PATO developers. Release OWL, including its merged imports. [Publisher download](https://raw.githubusercontent.com/pato-ontology/pato/354e337729508f31946af5cb75b0a9190d12a7ac/pato.owl)
+
+<a href="axiomata/ontology-map.svg"><img src="axiomata/ontology-map.svg" alt="Phenotype and Trait Ontology (PATO) architecture: top level, reused ontologies, domain"></a>
+
+**[Starter kit](axiomata/README.md)**: load it into Oxigraph and run sample queries.
 
 <p align="center"><a href="https://thompson-axiomata.github.io/pato/"><img src="https://raw.githubusercontent.com/thompson-axiomata/pato/axiomata-docs/webvowl.png" width="860" alt="WebVOWL graph of Phenotype And Trait Ontology, 32 of its best-connected classes"></a></p>
 
@@ -44,5 +48,3 @@ See http://obofoundry.org/ontology/pato.html
 # Editors guide
 
 See the editors guide in [src/ontology](src/ontology)
-
-
